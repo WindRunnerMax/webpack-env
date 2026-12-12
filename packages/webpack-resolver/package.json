@@ -7,7 +7,7 @@
     "build": "rm -rf ./build && NODE_ENV=production webpack --config webpack.config.js"
   },
   "dependencies": {
-    "@arco-design/web-react": "2.50.0"
+    "@arco-design/web-react": "2.60.3"
   },
   "devDependencies": {
     "babel-loader": "8.2.2",
@@ -20,6 +20,6 @@
     "ts-loader": "9.2.6",
     "tslib": "2.6.2",
     "webpack": "5.56.1",
-    "webpack-dev-server": "4.11.1"
+    "webpack-dev-server": "4.3.1"
   }
 }

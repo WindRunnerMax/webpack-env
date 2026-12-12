@@ -1,26 +1,32 @@
 import path from "node:path";
 
-import type { FeatureExtractionPipeline } from "@xenova/transformers";
-import { env, pipeline } from "@xenova/transformers";
-import { HierarchicalNSW } from "hnswlib-node";
-
+import type { FeatureExtractionPipeline, HierarchicalNSW, TransformersEnv } from "./rag-types";
 import type { DocumentChunk } from "./types";
 
 /**
  * 初始化向量数据库和嵌入模型
+ *
+ * 说明：@xenova/transformers 与 hnswlib-node 仅保留了类型声明，
+ * 实际依赖已在 package.json 中移除，因此运行时需要自行安装并恢复实现。
  */
 const initialize = async () => {
   const model = "Xenova/all-MiniLM-L6-v2";
   console.log("初始化 embedding 模型...", model);
+  const env = {} as TransformersEnv;
   env.localModelPath = path.resolve(__dirname, "../", "embedding");
-  const featureExtractor = await pipeline("feature-extraction", model);
+  const { pipeline } = await import("@xenova/transformers");
+  const featureExtractor = (await pipeline(
+    "feature-extraction",
+    model
+  )) as unknown as FeatureExtractionPipeline;
 
   console.log("初始化向量数据库...", "HierarchicalNSW");
   const embeddingDIM = 384; // 嵌入向量的维度
   const maxElements = 1000; // 最大元素数量
   const efConstruction = 200; // 构建时动态候选列表大小
   const M = 16; // 每个节点的最大连接数
-  const vectorStore = new HierarchicalNSW("cosine", embeddingDIM);
+  const { HierarchicalNSW: HNSW } = await import("hnswlib-node");
+  const vectorStore = new HNSW("cosine", embeddingDIM) as unknown as HierarchicalNSW;
   vectorStore.initIndex(maxElements, efConstruction, M);
   return { featureExtractor, vectorStore };
 };

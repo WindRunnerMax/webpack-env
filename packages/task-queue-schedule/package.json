@@ -16,6 +16,6 @@
     "@nestjs/platform-express": "11.0.1"
   },
   "devDependencies": {
-    "@nestjs/cli": "^11.0.0"
+    "@nestjs/cli": "11.0.1"
   }
 }
