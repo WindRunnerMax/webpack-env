@@ -72,6 +72,22 @@ importers:
         specifier: 5.3.2
         version: 5.3.2
 
+  packages/canvas-rich-text:
+    dependencies:
+      '@block-kit/delta':
+        specifier: 1.0.12
+        version: 1.0.12
+    devDependencies:
+      '@rspack/cli':
+        specifier: 0.2.5
+        version: 0.2.5(react-refresh@0.14.0)(webpack@5.56.1)
+      '@rspack/plugin-html':
+        specifier: 0.2.5
+        version: 0.2.5(@rspack/core@0.2.5)
+      cross-env:
+        specifier: 7.0.3
+        version: 7.0.3
+
   packages/chrome-debugger:
     dependencies:
       '@arco-design/web-react':

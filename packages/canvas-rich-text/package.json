@@ -1,0 +1,19 @@
+{
+  "name": "canvas-rich-text",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Canvas based rich text editor example",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development rspack serve",
+    "build": "cross-env NODE_ENV=production rspack build",
+    "lint:ts": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@block-kit/delta": "1.0.12"
+  },
+  "devDependencies": {
+    "@rspack/cli": "0.2.5",
+    "@rspack/plugin-html": "0.2.5",
+    "cross-env": "7.0.3"
+  }
+}
