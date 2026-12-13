@@ -185,5 +185,10 @@
 <td><a href="./packages/variables-input">packages/variables-input</a></td>
 </tr>
 
+<tr>
+<td><a href="https://github.com/WindRunnerMax/EveryDay/blob/master/Plugin/Canvas编辑器之富文本渲染能力设计.md">Canvas 富文本排版结构与样式绘制方案</a></td>
+<td><a href="./packages/canvas-rich-text">packages/canvas-rich-text</a></td>
+</tr>
+
 </tbody>
 </table>

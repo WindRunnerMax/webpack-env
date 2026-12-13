@@ -16,7 +16,8 @@ export const LINE_HEIGHT = 1.75;
 export const DEFAULT_FONT_SIZE = 15;
 /** 字体族 */
 export const FONT_FAMILY = '-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
-
+/** 基线对齐 */
+export const BASELINE: CanvasTextBaseline = "alphabetic";
 /** 正文颜色 */
 export const TEXT_COLOR = "#333333";
 /** 绿色强调 */

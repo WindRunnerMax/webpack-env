@@ -2,6 +2,7 @@ import type { AttributeMap } from "@block-kit/delta";
 import { Delta } from "@block-kit/delta";
 
 import {
+  BASELINE,
   CONTENT,
   DEFAULT_FONT_SIZE,
   HEIGHT,
@@ -49,8 +50,8 @@ const measure = (ctx: CanvasRenderingContext2D, delta: Delta): LineBox[] => {
     current = { tokens: [], maxFontSize: 0 };
     currentWidth = 0;
   };
-  // 设置文本基线为 alphabetic
-  ctx.textBaseline = "alphabetic";
+  // 设置文本基线
+  ctx.textBaseline = BASELINE;
   // 按行处理原始文本
   delta.eachLine(lineDelta => {
     const walker = createDeltaWalker(lineDelta);
@@ -61,7 +62,7 @@ const measure = (ctx: CanvasRenderingContext2D, delta: Delta): LineBox[] => {
       }
       // 测量文本矩阵并缓存
       const font = getFontKey(text.attrs);
-      ctx.font = font;
+      font !== ctx.font && (ctx.font = font);
       const fontKey = `${font}-${text.char}`;
       const metric = CACHE[fontKey] || ctx.measureText(text.char);
       CACHE[fontKey] = metric;
@@ -85,7 +86,7 @@ const measure = (ctx: CanvasRenderingContext2D, delta: Delta): LineBox[] => {
 
 /** 绘制文本 */
 const paint = (ctx: CanvasRenderingContext2D, lines: LineBox[]) => {
-  ctx.textBaseline = "alphabetic";
+  ctx.textBaseline = BASELINE;
   let y = PADDING_Y;
   const x = PADDING_X;
   for (const line of lines) {
@@ -98,17 +99,26 @@ const paint = (ctx: CanvasRenderingContext2D, lines: LineBox[]) => {
     const halfLeading = (lineHeight - ascent - descent) / 2;
     currentY = currentY + halfLeading + ascent;
     // 逐个字符绘制
-    for (const token of line.tokens) {
-      // 绘制背景
-      if (token.attrs?.background) {
+    const len = line.tokens.length;
+    for (let i = 0; i < len; i++) {
+      const prev = line.tokens[i - 1];
+      const token = line.tokens[i];
+      // 绘制连续背景
+      if (prev?.attrs?.background !== token.attrs?.background && token.attrs?.background) {
         const normalHalfLeading = Math.max(0, halfLeading);
         ctx.fillStyle = token.attrs?.background;
         const rectHeight = lineHeight - normalHalfLeading * 2;
-        const rectWidth = token.metrics.width + (line.spacing || 0);
+        let rectWidth = 0;
+        for (let k = i; k < len; k++) {
+          const tokenK = line.tokens[k];
+          const nextTokenK = line.tokens[k + 1];
+          rectWidth = rectWidth + tokenK.metrics.width + (line.spacing || 0);
+          if (nextTokenK.attrs?.background !== token.attrs?.background) break;
+        }
         ctx.fillRect(currentX, y + normalHalfLeading, rectWidth, rectHeight);
       }
       // 绘制文字
-      ctx.font = token.font;
+      ctx.font !== token.font && (ctx.font = token.font);
       ctx.fillStyle = token.attrs?.color || TEXT_COLOR;
       ctx.fillText(token.char, currentX, currentY);
       currentX = currentX + token.metrics.width + (line.spacing || 0);
