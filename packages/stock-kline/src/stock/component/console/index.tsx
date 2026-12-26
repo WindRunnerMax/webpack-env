@@ -85,7 +85,7 @@ export const Console: FC<{
         <a href="https://52etf.site/" target="_blank" rel="noopener noreferrer">
           大盘云图
         </a>
-        <a href="https://funddb.cn/tool/fear" target="_blank" rel="noopener noreferrer">
+        <a href="https://funddb.cn/indicators?tab=fg" target="_blank" rel="noopener noreferrer">
           恐贪指数
         </a>
         <a href="https://funddb.cn/indicators?tab=gap" target="_blank" rel="noopener noreferrer">
